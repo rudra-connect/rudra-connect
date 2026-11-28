@@ -1,0 +1,1 @@
+{"name":"rudra-connect-starter","version":"1.0.0","private":true,"description":"Rudra Connect starter dashboard","scripts":{"start":"node server.js"},"dependencies":{"express":"^4.21.2"}}
