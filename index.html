@@ -117,4 +117,134 @@ client.auth.getSession().then(({ data }) => {
   showSession(data.session);
 });
 
-</script></body></html>
+
+<!-- RUDRA CONNECT LOGIN -->
+<div id="rudra-auth-root">
+  <div class="rudra-login-card">
+    <h2>RUDRA CONNECT</h2>
+    <p>Admin Login</p>
+
+    <form id="rudra-login-form">
+      <input id="rudra-email" type="email"
+        placeholder="Admin Email" required />
+
+      <input id="rudra-password" type="password"
+        placeholder="Password" required />
+
+      <button id="rudra-login-button" type="submit">
+        Login
+      </button>
+    </form>
+
+    <p id="rudra-auth-message"></p>
+  </div>
+</div>
+
+<style>
+#rudra-auth-root {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #f3f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+#rudra-auth-root[hidden] {
+  display: none;
+}
+.rudra-login-card {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 5px 25px #0002;
+}
+.rudra-login-card input,
+.rudra-login-card button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border-radius: 8px;
+}
+.rudra-login-card input {
+  border: 1px solid #ccc;
+}
+.rudra-login-card button {
+  background: #1456a0;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+#rudra-auth-message {
+  overflow-wrap: anywhere;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const RUDRA_SUPABASE_URL = "YOUR_PROJECT_URL";
+const RUDRA_SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const rudraClient = window.supabase.createClient(
+  RUDRA_SUPABASE_URL,
+  RUDRA_SUPABASE_KEY
+);
+
+const authRoot = document.getElementById("rudra-auth-root");
+const authForm = document.getElementById("rudra-login-form");
+const authMessage = document.getElementById("rudra-auth-message");
+const loginButton = document.getElementById("rudra-login-button");
+
+authForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  loginButton.disabled = true;
+  authMessage.textContent = "Please wait...";
+
+  const email = document.getElementById("rudra-email").value;
+  const password = document.getElementById("rudra-password").value;
+
+  const { data, error } =
+    await rudraClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  loginButton.disabled = false;
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  authMessage.textContent = "Login successful!";
+  authRoot.hidden = true;
+});
+
+document.addEventListener("DOMContentLoaded", async function() {
+  const { data, error } = await rudraClient.auth.getSession();
+
+  if (!error && data.session) {
+    authRoot.hidden = true;
+  }
+});
+
+rudraClient.auth.onAuthStateChange(function(event, session) {
+  if (event === "SIGNED_IN" && session) {
+    authRoot.hidden = true;
+  }
+
+  if (event === "SIGNED_OUT") {
+    authRoot.hidden = false;
+  }
+});
+</script>
+</body>
+</html>
+
