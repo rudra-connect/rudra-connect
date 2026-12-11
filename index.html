@@ -52,8 +52,8 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catc
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://fpezvaswrgxwytpkjyhe.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EeBn6e6lKHW2DH0ZkMg8Aw_lvw3Ie07";
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_PUBLISHABLE_KEY";
 
 const client = supabase.createClient(
   SUPABASE_URL,
@@ -188,8 +188,8 @@ client.auth.getSession().then(({ data }) => {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const RUDRA_SUPABASE_URL = "YOUR_PROJECT_URL";
-const RUDRA_SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+const RUDRA_SUPABASE_URL = "https://fpezvaswrgxwytpkjyhe.supabase.co";
+const RUDRA_SUPABASE_KEY = "sb_publishable_EeBn6e6lKHW2DH0ZkMg8Aw_lvw3Ie07";
 
 const rudraClient = window.supabase.createClient(
   RUDRA_SUPABASE_URL,
